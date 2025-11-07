@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentimentSense - AI Sentiment Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 10px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .result.positive {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-left: 5px solid #28a745;
+        }
+
+        .result.negative {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-left: 5px solid #dc3545;
+        }
+
+        .result.neutral {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-left: 5px solid #ffc107;
+        }
+
+        .result h2 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .result p {
+            color: white;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .sentiment-emoji {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .confidence-bar {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            height: 30px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            background: white;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #667eea;
+            font-weight: 600;
+            transition: width 1s ease-out;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .api-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .api-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .api-link a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🧠</div>
+            <h1>SentimentSense</h1>
+            <p class="subtitle">AI-Powered Sentiment Analysis</p>
+        </div>
+
+        <form method="post" action="/analyze">
+            <div class="form-group">
+                <label for="text">Enter your text to analyze:</label>
+                <textarea 
+                    name="text" 
+                    id="text" 
+                    placeholder="Type or paste a movie review, product feedback, or any text here..."
+                    required
+                >{% if text %}{{ text }}{% endif %}</textarea>
+            </div>
+
+            <button type="submit" class="btn">
+                🔍 Analyze Sentiment
+            </button>
+        </form>
+
+        {% if sentiment %}
+        <div class="result {{ sentiment }}">
+            <div class="sentiment-emoji">
+                {% if sentiment == 'positive' %}
+                    😊
+                {% elif sentiment == 'negative' %}
+                    😞
+                {% else %}
+                    😐
+                {% endif %}
+            </div>
+            
+            <h2>Sentiment: {{ sentiment.capitalize() }}</h2>
+            <p><strong>Confidence:</strong> {{ confidence }}%</p>
+            
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width: {{ confidence }}%;">
+                    {{ confidence }}%
+                </div>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 14px; opacity: 0.9;">
+                {% if sentiment == 'positive' %}
+                    ✨ This text expresses positive sentiment!
+                {% elif sentiment == 'negative' %}
+                    ⚠️ This text expresses negative sentiment.
+                {% else %}
+                    ℹ️ This text expresses neutral sentiment.
+                {% endif %}
+            </p>
+        </div>
+        {% endif %}
+
+        <div class="api-link">
+            <p>🔌 API Endpoint: <a href="/docs" target="_blank">View Swagger Docs</a></p>
+        </div>
+
+        <div class="footer">
+            <p>Built with FastAPI & Machine Learning</p>
+            <p>Powered by TF-IDF + Logistic Regression</p>
+        </div>
+    </div>
+</body>
+</html>

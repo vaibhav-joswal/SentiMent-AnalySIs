@@ -1,0 +1,31 @@
+text,sentiment
+"This movie was absolutely fantastic! I loved every minute of it.",positive
+"The acting was superb and the plot was engaging.",positive
+"I highly recommend this film to everyone.",positive
+"This is the best movie I've seen this year.",positive
+"Amazing cinematography and great soundtrack.",positive
+"The product quality is excellent and delivery was fast.",positive
+"I am very satisfied with this purchase.",positive
+"Great customer service and helpful staff.",positive
+"This restaurant has delicious food and friendly atmosphere.",positive
+"Outstanding performance by the lead actor.",positive
+"This book was terrible, I couldn't finish it.",negative
+"The plot was confusing and the characters were flat.",negative
+"I regret buying this product, it's a waste of money.",negative
+"Very disappointed with the quality.",negative
+"The service was slow and the staff was rude.",negative
+"This movie was boring and predictable.",negative
+"I wouldn't recommend this to anyone.",negative
+"Poor customer support and long wait times.",negative
+"The food was cold and tasted awful.",negative
+"Completely underwhelming experience.",negative
+"It's okay, nothing special about it.",neutral
+"The movie was average, not great but not bad.",neutral
+"Decent product for the price.",neutral
+"Standard service, as expected.",neutral
+"The book was alright, I might read it again.",neutral
+"Fair quality, does the job.",neutral
+"Neutral feelings about this purchase.",neutral
+"It's neither good nor bad.",neutral
+"The plot was mediocre.",neutral
+"Acceptable but not impressive.",neutral
